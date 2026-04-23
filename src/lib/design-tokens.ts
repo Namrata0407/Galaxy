@@ -1,0 +1,28 @@
+export const tokens = {
+  color: {
+    bg: "#0a0a0b",
+    panel: "#141416",
+    panelHover: "#1b1b1f",
+    node: "#1c1c1f",
+    nodeHover: "#232327",
+    border: "#2a2a2e",
+    borderStrong: "#3a3a40",
+    text: "#ededef",
+    textMuted: "#8a8a92",
+    textDim: "#5d5d66",
+    accent: "#7c5cff",
+    accentHover: "#8e72ff",
+    success: "#22c55e",
+    danger: "#ef4444",
+    warning: "#f59e0b",
+  },
+  radius: { node: 12, panel: 8, button: 6 },
+  space: {
+    sidebarExpanded: 280,
+    sidebarCollapsed: 56,
+    rightSidebar: 320,
+    topbar: 48,
+    gridGap: 16,
+  },
+  font: { sans: "Inter, system-ui, sans-serif" },
+} as const;

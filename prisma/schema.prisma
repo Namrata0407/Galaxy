@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id        String   @id
+  email     String   @unique
+  name      String?
+  imageUrl  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  workflows Workflow[]
+  runs      WorkflowRun[]
+}
+
+model Workflow {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  graph       Json
+  isSample    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  runs WorkflowRun[]
+
+  @@index([userId, updatedAt(sort: Desc)])
+}
+
+enum RunScope {
+  FULL
+  PARTIAL
+  SINGLE
+}
+
+enum RunStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  FAILED
+  PARTIAL
+  CANCELED
+}
+
+enum NodeRunStatus {
+  PENDING
+  RUNNING
+  SUCCEEDED
+  FAILED
+  SKIPPED
+}
+
+model WorkflowRun {
+  id                 String    @id @default(cuid())
+  workflowId         String
+  workflow           Workflow  @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  userId             String
+  user               User      @relation(fields: [userId], references: [id])
+  scope              RunScope
+  status             RunStatus @default(PENDING)
+  targetNodeIds      String[]
+  triggerRunId       String?
+  triggerPublicToken String?
+  startedAt          DateTime?
+  finishedAt         DateTime?
+  durationMs         Int?
+  errorMessage       String?
+  graphSnapshot      Json
+
+  nodeRuns NodeRun[]
+
+  @@index([workflowId, startedAt(sort: Desc)])
+  @@index([userId, startedAt(sort: Desc)])
+}
+
+model NodeRun {
+  id               String        @id @default(cuid())
+  workflowRunId    String
+  workflowRun      WorkflowRun   @relation(fields: [workflowRunId], references: [id], onDelete: Cascade)
+  nodeId           String
+  nodeType         String
+  status           NodeRunStatus @default(PENDING)
+  inputs           Json?
+  output           Json?
+  error            String?
+  triggerTaskRunId String?
+  startedAt        DateTime?
+  finishedAt       DateTime?
+  durationMs       Int?
+
+  @@unique([workflowRunId, nodeId])
+  @@index([workflowRunId])
+}

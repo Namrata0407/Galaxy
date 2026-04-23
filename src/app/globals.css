@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0a0b;
+  --color-panel: #141416;
+  --color-panel-hover: #1b1b1f;
+  --color-node: #1c1c1f;
+  --color-node-hover: #232327;
+  --color-border: #2a2a2e;
+  --color-border-strong: #3a3a40;
+  --color-text: #ededef;
+  --color-muted: #8a8a92;
+  --color-dim: #5d5d66;
+  --color-accent: #7c5cff;
+  --color-accent-hover: #8e72ff;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+
+  --radius-node: 12px;
+  --radius-panel: 8px;
+
+  --font-sans: var(--font-sans), Inter, system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pulsating glow on running nodes */
+@keyframes nf-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(124, 92, 255, 0.55),
+      0 0 24px 0 rgba(124, 92, 255, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 10px rgba(124, 92, 255, 0),
+      0 0 36px 4px rgba(124, 92, 255, 0.25);
+  }
+}
+
+.nf-pulse {
+  animation: nf-pulse 1.6s ease-in-out infinite;
+  border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+/* Edge dash animation */
+@keyframes nf-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* React Flow dark theme tweaks */
+.react-flow__background {
+  background-color: var(--color-bg);
+}
+
+.react-flow__node {
+  font-family: inherit;
+}
+
+.react-flow__minimap {
+  background-color: var(--color-panel) !important;
+}
+
+.react-flow__controls button {
+  background-color: var(--color-panel) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+.react-flow__controls button:hover {
+  background-color: var(--color-panel-hover) !important;
+}
+
+.react-flow__handle {
+  background: var(--color-accent);
+  border-color: var(--color-bg);
+}
+
+.react-flow__attribution {
+  display: none;
+}
